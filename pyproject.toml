@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knot-local"
+version = "0.1.0"
+description = "Local voice notes and searchable clipboard history, with reversible edits"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+[project.optional-dependencies]
+voice = ["faster-whisper>=1.1,<2", "sounddevice>=0.5,<0.6"]
+
+[project.scripts]
+knot-local = "knot_local.__main__:main"
+[tool.setuptools.packages.find]
+where = ["src"]
