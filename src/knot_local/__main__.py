@@ -30,6 +30,11 @@ def main(argv=None):
         from .gui import run
         run(args.db)
         return 0
+    # Give pipes and redirected files a portable Unicode encoding, but keep
+    # interactive terminals' native encoding and behavior.
+    for stream in (sys.stdin, sys.stdout):
+        if not stream.isatty() and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     h = History(args.db)
     try:
         if args.command == "add":
